@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0026782220,Clark,122615670,ALHADDAD,MARIA,AWAD,,1992-02-29,,2022-11-15,ACTIVE,R,1648 LUCAS DR,,SPRINGFIELD,45506,,,PRECINCT MR-6,2026-05-05,,,"{""dob_to"": ""1992-02-29"", ""dob_from"": ""1992-02-23"", ""previous_snapshot"": 3}"

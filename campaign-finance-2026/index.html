@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>OhioVotesCount · Campaign finance 2026 (preliminary)</title>
+<script>
+fetch("latest.json?t=" + Date.now(), {cache: "no-store"})
+  .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+  .then(function (j) { location.replace("v/" + j.build + "/index.html" + location.hash); })
+  .catch(function () { location.replace("v/20261202-114532-990/index.html" + location.hash); });
+</script></head>
+<body><noscript><p><a href="v/20261202-114532-990/index.html">Open the 2026 Ohio US Senate and US House campaign finance page</a></p></noscript></body></html>

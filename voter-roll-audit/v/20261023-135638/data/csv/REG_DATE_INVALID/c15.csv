@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+REG_DATE_INVALID,medium,,OH0028447263,Columbiana,9981180,POLING,LARRY,OSBORN,,1943-01-01,,1900-01-01,ACTIVE,,2535 PARK WAY,,E LIVERPOOL,43920,,,PRECINCT E LIVERPOOL 3-A,2025-11-04,,,"{""dob"": ""1943-01-01"", ""reason"": ""placeholder_or_before_1900"", ""reg_date"": ""1900-01-01""}"

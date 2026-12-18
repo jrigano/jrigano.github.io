@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+DOB_PLACEHOLDER,medium,DP:1800-01-01,OH0010850156,Portage,6400178,BREZOVEC,KATHLEEN,LYNNE,,1800-01-01,,1964-03-25,ACTIVE,R,11988 CHAMBERLAIN RD,,AURORA,44202,,,PRECINCT MANTUA TWP A,2026-05-05,,,"{""dob"": ""1800-01-01""}"

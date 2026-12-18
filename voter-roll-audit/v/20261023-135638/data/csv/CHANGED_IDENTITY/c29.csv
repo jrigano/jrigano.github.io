@@ -1,0 +1,3 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0028491219,Greene,319533,MEECH,NANCY,ANN,,1948-08-07,,2026-09-30,ACTIVE,,3171 MAGINN DR,,BEAVERCREEK,45434,,,BEAVERCREEK 035,,,,"{""dob_to"": ""1948-08-07"", ""dob_from"": ""1948-07-08"", ""previous_snapshot"": 3}"
+CHANGED_IDENTITY,medium,,OH0028486651,Greene,319368,SMITH,TIFFANY,CHEYENNE,,2007-09-10,,2026-09-18,ACTIVE,,1275 SPRINGWOOD LN,,FAIRBORN,45324,,,BATH TWP 275,,,,"{""dob_to"": ""2007-09-10"", ""dob_from"": ""2007-09-06"", ""previous_snapshot"": 3}"

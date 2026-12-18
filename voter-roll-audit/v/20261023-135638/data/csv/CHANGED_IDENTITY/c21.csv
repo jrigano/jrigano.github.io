@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0028401623,Delaware,367024,MANGINI,STEVEN,PAUL,,1948-06-29,,1977-01-01,ACTIVE,,131 MOSS RD,RM 120,WESTERVILLE,43082,768 BIGHAM RIDGE RD,WESTERVILLE,PRECINCT WESTERVILLE CITY I,2024-11-05,,,"{""dob_to"": ""1948-06-29"", ""dob_from"": ""1948-06-26"", ""previous_snapshot"": 3}"

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Election Night Results</title>
+<meta name="description" content="How the Ohio election-night results page works: data sources, charts, projections and what each note means and doesn't mean.">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6f6d68;
+    --grid: #e1e0d9; --ring: rgba(11,11,11,0.10); --accent: #2a78d6; --critical: #d03b3b; --serious: #b45309; --beta: #8a5a00; --beta-bg: #fdf3dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+      --grid: #2c2c2a; --ring: rgba(255,255,255,0.10); --accent: #3987e5; --beta: #f0c56a; --beta-bg: #2b2210; --critical: #f07070; --serious: #f5a524;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --ring: rgba(255,255,255,0.10); --accent: #3987e5; --beta: #f0c56a; --beta-bg: #2b2210; --critical: #f07070; --serious: #f5a524;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }
+  h2 { font-size: 21px; margin: 36px 0 8px; padding-top: 8px; border-top: 1px solid var(--grid); }
+  h3 { font-size: 17px; margin: 22px 0 4px; }
+  p, li { color: var(--ink-2); }
+  strong { color: var(--ink); }
+  .lede { font-size: 18px; color: var(--ink-2); margin-top: 6px; }
+  .beta { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+          color: var(--beta); background: var(--beta-bg); border-radius: 999px; padding: 2px 10px; }
+  .callout { background: var(--beta-bg); border-radius: 10px; padding: 14px 16px; margin: 18px 0; }
+  .callout p { margin: 0; color: var(--ink); }
+  nav.toc { background: var(--surface); box-shadow: 0 0 0 1px var(--ring); border-radius: 10px; padding: 12px 16px; margin: 20px 0; font-size: 15px; }
+  nav.toc ol { margin: 4px 0 0; padding-left: 20px; }
+  .note { background: var(--surface); box-shadow: 0 0 0 1px var(--ring); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  .note h3 { margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .lvl { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ring); color: var(--ink); white-space: nowrap; }
+  .lvl::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--muted); }
+  .lvl.high::before { background: var(--critical); } .lvl.medium::before { background: var(--serious); }
+  .lvl.high { color: var(--critical); font-weight: 700; } .lvl.medium { color: var(--serious); font-weight: 700; }
+  .note dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 15px; }
+  .note dt { font-weight: 600; color: var(--ink); }
+  .note dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 560px) { .note dl { grid-template-columns: 1fr; } .note dd { margin-bottom: 6px; } }
+  footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./?v=e9af9bb9c6">← Back to the results</a></p>
+  <span class="beta">Beta</span>
+  <h1>About this page</h1>
+  <p class="lede">How OhioVotesCount.com's election-night page works: where the numbers come from, what the charts and
+    projections show, and what each note means — and doesn't mean.</p>
+
+  <div class="callout"><p><strong>This page is in beta.</strong> November 3, 2026 is its first use on a live election. It was
+    tested on the full 2024 Ohio results, on recent primary-election reports and on simulated data, but problems only a
+    live count can reveal are possible. All numbers are unofficial election-night counts. Official results come from the
+    Ohio Secretary of State after the counties certify them, about two weeks after the election.</p></div>
+
+  <nav class="toc" aria-label="Contents"><strong>Contents</strong>
+    <ol>
+      <li><a href="#what">What the page shows</a></li>
+      <li><a href="#sources">Where the numbers come from</a></li>
+      <li><a href="#chart">Reading the chart</a></li>
+      <li><a href="#status">The status indicator</a></li>
+      <li><a href="#projection">Projected final shares</a></li>
+      <li><a href="#notes">Noteworthy counts: every note explained</a></li>
+      <li><a href="#limits">Limits and known gaps</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="what">1. What the page shows</h2>
+  <p>For every Ohio contest on the ballot that the New York Times reports — statewide offices, U.S. Senate, the 15
+    congressional districts, the Ohio Supreme Court, the General Assembly districts and statewide issues — you can pick
+    the contest and see how each candidate's (or For/Against's) <strong>share of the counted vote</strong> changed over the
+    evening, with each candidate's current vote total in the box above the chart and a table of the latest totals.</p>
+  <p>The page checks for new numbers every 30 seconds by itself; there is no need to reload it. The underlying data is
+    recorded once a minute.</p>
+
+  <h2 id="sources">2. Where the numbers come from</h2>
+  <p>Ohio's 88 county boards of elections count the ballots. A board's unofficial results then reach the public by three
+    routes, and this page reads all three. Throughout the page, each is called by the name in bold:</p>
+  <ol>
+    <li><strong>The county's own results</strong>: the results the county board of elections posts itself, straight from
+      its tabulation system, as a report (often a PDF) or a results page on its website. Some counties post through a
+      results site run for them by a vendor (EnhancedVoting); that is still the county's own posting.</li>
+    <li><strong>The Secretary of State's results site</strong>: the Ohio Secretary of State's election-night results site
+      (liveresults.ohiosos.gov), which each county uploads to on a schedule (every 15, 30 or 60 minutes, depending on the
+      county). These are election-night figures too, not the certified official results.</li>
+    <li><strong>The NYT feed</strong>: the New York Times election results feed. Its vote counts come from the Associated
+      Press (AP), whose reporters at the boards and staff reading the state and county sites collect counts county by
+      county; the feed itself names AP as its source. (It is sometimes called the "NYT/Edison feed": Edison Research
+      supplies counts to some other news organizations, but for Ohio the NYT feed credits AP. The page footer shows the
+      source the feed names.)</li>
+  </ol>
+  <p><strong>What comes from where.</strong> By default the chart and the totals table, and always the county map and the
+    projected final shares, come from <strong>the NYT feed</strong>, recorded once a minute. The Secretary of State's
+    results site (read every two minutes) and the county's own results (read every five minutes, for the counties whose
+    results can be read automatically) are used for the notes, and each note below says which source or comparison it was
+    detected in. The chart's Source switch can also draw the chart and table from either of them (see below).
+    Two notes also use other data: the "more votes than registered voters" note uses the registered-voter counts in the
+    Ohio Secretary of State's statewide voter file, as of its most recent monthly release before the election, and the
+    pattern and turnout notes use each county's final 2024 results from the NYT feed and its certified 2022 results from
+    the Ohio Secretary of State.</p>
+  <p>Every version of every file we read is archived as it was received, so any number shown here can be traced back to
+    its source.</p>
+
+  <h2 id="chart">3. Reading the chart</h2>
+  <ul>
+    <li><strong>One contest or four.</strong> "One contest" shows a large chart with the full table, notes and details.
+      "Four contests" shows four smaller live charts at once, two over two, each with its own contest picker (on a phone
+      they stack). Your choices are kept in the page address, so a bookmark or a shared link opens the same contests.</li>
+    <li><strong>Share of vote or vote totals.</strong> "Share of vote" (the default) shows each candidate's share of the
+      votes counted so far; "Vote totals" shows each candidate's cumulative votes. The switch applies to every chart on the
+      page. The current totals are always in the box above each chart.</li>
+    <li><strong>Source: NYT/AP, Secretary of State or Ohio counties.</strong> The same chart, drawn from a different feed.
+      "Secretary of State" adds up that site's figures for every county in the contest; "Ohio counties" adds up the
+      counties' own results. Each county counts at its latest posted total until it posts a new one. A county whose own
+      results can't be read (or haven't been posted) is left out of the "Ohio counties" line, not filled in from another
+      source: the chart says how many counties are included and names the ones that aren't, and until every county is
+      included that line runs below the others. Once every county is in, all three lines should end up at the same
+      totals; they step at different times because each source updates on its own schedule. The NYT/AP and Secretary of
+      State views each have their own projection (see below); the Ohio counties view has none, since it would need every
+      county's own results. The switch is off for a contest the
+      Secretary of State's site has no match for.</li>
+    <li><strong>Compare sources.</strong> With "Compare sources" ticked (the default), the two sources not selected are
+      drawn on the same chart as faded lines in each candidate's colour: NYT/AP solid, Secretary of State dashed, Ohio
+      counties dotted. The key under the chart shows which is which; click an entry to hide or show it. Hovering over the
+      chart gives the selected source's numbers with the other two beside them. The lines step apart for a few minutes
+      whenever one source updates before the others, which is normal; a gap that lasts is what to look at. Until every
+      county's own results are being read, the Ohio counties line runs lower in vote totals, and its shares can differ,
+      because the missing counties are left out; the key says how many counties it includes. Comparing is shown on the
+      one-contest chart only.</li>
+    <li><strong>Lines move in steps</strong>: each step is a reported update, and the line holds until the next one.</li>
+    <li><strong>The time axis</strong> runs from 7:30 PM, when Ohio's polls close, to 11:59 PM, and later if counties are
+      still reporting large batches (up to 8 AM). Use "Everything" to see the later updates as provisional and late
+      overseas ballots are added in the following weeks.</li>
+    <li><strong>Early swings in the shares are normal.</strong> Ohio counties report early and mail ballots first, starting at 7:30 PM, and
+      Election Day votes after that. These groups often lean differently, so the shares can move a lot during the evening
+      without anything being wrong. (The first absentee results are due by 8 PM.)</li>
+    <li>Hovering over the chart shows each update's time, the share of the expected vote counted, and each candidate's
+      share and votes. An update marked <em>"from NYT's published history"</em> is one our recorder didn't see itself
+      (for example while it was briefly offline) and was filled in from the history NYT publishes.</li>
+    <li><strong>The county map</strong> ("Counted so far, by county", below the table in the one-contest view) shades each
+      county by the share of its expected vote counted, from the NYT feed (the expected vote is AP's estimate): the darker, the more counted (in dark mode, the
+      brighter). Hover over a county, or tap or click it, for its percentage and votes counted. For a congressional
+      district, the counties outside the district have dashed outlines. NYT reports State Senate and State House districts
+      as district totals only, so they have no map. The <strong>▶ button</strong> replays the map from the first returns
+      to now, like a weather radar loop, in about 12 seconds; the slider moves to any moment, and the time it shows is when
+      those counts were reported. Each county shows its latest count as of that moment.</li>
+    <li><strong>"Vote count went down"</strong> (a red box under the chart) lists every time a candidate's statewide total
+      dropped from one update to the next, <strong>with the county where it happened</strong> and that county's count before
+      and after. NYT's data gives the statewide and county totals of each update together, so the drop can be traced to the
+      county whose own total fell at the same moment. If no county's total fell, the box says the statewide figure itself
+      was revised. Totals are cumulative, so a drop means a number was changed after it was initially reported: possibly a
+      county or AP fixing an entry error. It is worth a look, not evidence of a problem by itself.</li>
+  </ul>
+
+  <h2 id="status">4. The status indicator</h2>
+  <ul>
+    <li><strong>Live · updated (time)</strong>: the page is receiving results; the time is the last change in any contest.</li>
+    <li><strong>Waiting for the first results</strong>: the New York Times has not published Ohio's results yet.</li>
+    <li><strong>NYT results feed unreachable, retrying</strong>: our recorder could not read the NYT feed on its last try.</li>
+    <li><strong>Updates paused</strong>: nothing has been recorded for more than 10 minutes (longer after election night, when the sources are read less often) because our recorder is not
+      running. The numbers shown were right as of that time. When it resumes, the latest numbers return at once; for the
+      main statewide races and issues, the updates missed in between are filled in from the history NYT publishes.</li>
+  </ul>
+
+  <h2 id="projection">5. Projected final shares</h2>
+  <p>Once about a quarter of a contest's expected vote has been counted, the chart may extend each line with a
+    <strong>dashed line to its projected final share</strong> (or, with "Vote totals", its projected final vote), shaded to
+    show a range, and the table adds a "Projected final share" column.</p>
+  <p><strong>What it is:</strong> arithmetic on the counts reported so far in the NYT feed. For each county, the votes still expected
+    (AP's estimate) are added to what has been counted, split two ways: like that county's votes so far, and like its most
+    recent updates. The projection is the middle of the two; the shaded range spans them. As a share, the line bends
+    because each added vote moves a cumulative share less as the total grows; as a vote total it is straight.</p>
+  <p><strong>The Secretary of State's projection.</strong> With the Source switch on "Secretary of State", the projection is
+    made the same way from the Secretary of State's own county counts: each county's Secretary of State count plus its
+    remaining expected vote, split like its votes there. The expected vote is still AP's estimate, since the Secretary of
+    State publishes none, so the two projections share that one assumption and differ in the counts. They should point to
+    the same result. If they disagree late in the night, the two sources' county counts differ, and the comparison notes
+    say where. It exists for statewide contests and congressional districts, where AP's expected vote is known county by
+    county.</p>
+  <p><strong>What it is not:</strong> a forecast model, a poll or a race call. It knows nothing about which kinds of
+    ballots are still uncounted. <strong>Early in the count it can be far off, even about who is ahead</strong> — replayed
+    on 2024's results, at about 25% counted it showed the wrong leader in the presidential race and on Issue 1, because the
+    early and mail ballots counted first leaned the other way; by about half counted it had the right leader in every
+    statewide contest. Final results can fall outside the shaded range. The expected vote is itself an estimate and was
+    about 5% too high in 2024.</p>
+
+  <h2 id="notes">6. Noteworthy counts: every note explained</h2>
+  <p>Below the chart, a contest may list <strong>noteworthy counts</strong>: things in the county-by-county numbers that
+    deserve a second look. <strong>A note is not a finding of error or wrongdoing.</strong> Each one comes with its common
+    innocent explanations, and most notes on most nights will turn out to be timing, corrections or data entry. Notes are
+    labeled <span class="lvl high">Look into</span>, <span class="lvl medium">Noteworthy</span> or
+    <span class="lvl">Minor</span> by how unusual the pattern is, not by how likely something is wrong. A note stays listed
+    after the numbers are corrected, marked "No longer the case", so the record of what happened is kept.</p>
+  <p><strong>Following up a note.</strong> Each note says <em>where it was detected</em> (the NYT feed, the Secretary of
+    State's results site, the county's own results, or a comparison of two of them), names the county where the
+    change happened whenever it can be traced,
+    gives the counts involved and their times, and ends with <em>Check it</em> links: NYT's page for the race, the Ohio
+    Secretary of State's results site and the county's own results (or its board of elections). Every file we read is
+    archived as received, and when a note first appears, the data from every source at that moment is saved together,
+    with a fingerprint of each file to show later that nothing was changed. The note's <em>evidence reference</em> names
+    that record; quote it to OhioVotesCount.com to ask for the data behind a note.</p>
+
+  <h3>Checks on the NYT feed's numbers</h3>
+  <p>These look only at the numbers in the NYT feed (AP's vote counts): each contest's total and its county totals.</p>
+
+  <div class="note"><h3>More votes than registered voters <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, county totals, compared with the registered voters in the Secretary of State's
+      statewide voter file.</dd>
+    <dt>Means</dt><dd>A county's total in a contest is higher than the number of registered voters in that county.</dd>
+    <dt>Doesn't mean</dt><dd>Fraud, or extra ballots. The most common causes are an entry error (a digit added, a batch entered twice) or
+      votes recorded under the wrong county or contest. Our registration count comes from the latest monthly statewide
+      voter file, which can lag slightly behind the county's own rolls.</dd></dl></div>
+
+  <div class="note"><h3>Counties don't add up to the total <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed: its statewide or district total compared with its own county totals, in the same file.</dd>
+    <dt>Means</dt><dd>In the same file, a candidate's statewide total differs from the sum of the 88 counties, or a
+      congressional district's total from the sum of the counties in that district, by more than 10 votes and 0.05%, in two
+      readings in a row. (For a county split between districts, NYT reports only the part of it in the district.)</dd>
+    <dt>Doesn't mean</dt><dd>That votes were added or lost. The statewide and county figures may have been updated a moment apart,
+      some ballots may be counted statewide before being assigned to a county, or a correction may have reached one level first.</dd></dl></div>
+
+  <div class="note"><h3>Count went down <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed: the contest's statewide or district total, and its county totals.</dd>
+    <dt>Means</dt><dd>A candidate's statewide (or district) total was lower than in the previous update. The note names the
+      county or counties whose own totals fell in the same update, with their counts before and after.</dd>
+    <dt>Doesn't mean</dt><dd>Votes being taken away. A possible cause is a county or AP fixing an entry error. If no county is
+      named, AP or NYT revised the total itself.</dd></dl></div>
+
+  <div class="note"><h3>County count went down in the NYT feed <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, county totals. (The same kind of drop on the Secretary of State's results site
+      is a separate note, below.)</dd>
+    <dt>Means</dt><dd>A candidate's total in one county was lower than in that county's previous update.</dd>
+    <dt>Doesn't mean</dt><dd>Votes being taken away. Cumulative totals only go down when a number is changed after it was first
+      reported: possibly an entry error fixed, precinct results reported twice and then removed, or ballots moved to the
+      right contest after review.</dd></dl></div>
+
+  <div class="note"><h3>Late shift in a county's vote share <span class="lvl medium">Noteworthy</span>
+    <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, county totals.</dd>
+    <dt>Means</dt><dd>After a county had counted about 40% of its expected vote, a single update moved a candidate's share of
+      that county's vote by 1.5 points or more. It is labeled "Look into" if the update was also larger than the vote the
+      county was expected to have left.</dd>
+    <dt>Doesn't mean</dt><dd>Something unusual happened to those ballots. Later batches are often different: Election Day
+      votes arriving after the early and mail ballots (the most common reason before about 80% counted), a city or group of
+      suburbs reporting last, absentee or provisional ballots processed late, or a correction. The expected-vote estimate
+      itself can be too low, making a county look more complete than it was. This check deliberately ignores the first
+      part of a county's count, when large swings are routine.</dd></dl></div>
+
+  <div class="note"><h3>More votes down the ballot than in the top race <span class="lvl medium">Noteworthy</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, county totals of two contests in the same file.</dd>
+    <dt>Means</dt><dd>In a county, a statewide race or issue further down the ballot has more votes than the top race
+      (Governor this year), by more than 25 votes and 0.5%, in two readings in a row.</dd>
+    <dt>Doesn't mean</dt><dd>Extra ballots. Usually fewer voters mark the later races, but an issue can draw voters who skip
+      the top race, the two contests may have updated at different moments, or votes may have been entered under the wrong contest.</dd></dl></div>
+
+  <div class="note"><h3>The same batch of votes added twice <span class="lvl medium">Noteworthy</span>
+    <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, each county's successive updates. The same check also runs on the Secretary of
+      State's results site, reading by reading; a note found there says "on the Secretary of State's site" and names it
+      as the source.</dd>
+    <dt>Means</dt><dd>An update to a county's count added exactly the same votes for every candidate as an earlier update
+      (for example +312 and +188, twice), in batches of at least 100 votes; or two counties added exactly the same votes at
+      the same moment. It is labeled "Look into" when the same thing happens at the same updates in two or more contests
+      in the county, which is what results entered twice look like. Two updates in a row that are only <em>nearly</em>
+      identical (every candidate within 0.5%, 500 votes or more) are listed as Minor.</dd>
+    <dt>Doesn't mean</dt><dd>That votes were counted twice. A correction can remove results and add them back, and nearly
+      identical batches occur by chance now and then. Identical batches of 100 votes or more are rare by chance: in
+      simulated election nights built from 2024's county results, fewer than one in ten nights showed one in any
+      contest. It does not catch results doubled within a single update; the registered-voter, turnout and
+      three-source checks cover that case.</dd></dl></div>
+
+  <div class="note"><h3>County result far from its usual pattern <span class="lvl medium">Noteworthy</span>
+    <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, county totals, compared with the county's final 2024 U.S. Senate result from
+      the same feed.</dd>
+    <dt>Means</dt><dd>Once a county has counted about 70% of its expected vote, its share for the Democratic candidate,
+      out of the votes for the two main candidates, is at least 6 points away from what its past voting predicts. The
+      prediction is the county's 2024 U.S. Senate share plus the change seen this year in the counties at a similar
+      stage of their count. Counties keep their lean from one election to the next: in 2024, one statewide race predicted
+      another within about half a point in the typical county and 3 points at worst. The limit is 6 points, or four times
+      the typical miss among the other counties if that is larger; twice the limit is labeled "Look into". Statewide
+      partisan contests only.</dd>
+    <dt>Doesn't mean</dt><dd>That the count is wrong. A county can genuinely vote differently this year (a local candidate,
+      a local issue, a shift in who turned out), and its votes counted so far may be more of one kind (early, mail or
+      Election Day) than in other counties. It is a pointer to where an entry error would show up, such as votes entered
+      under the wrong candidate.</dd></dl></div>
+
+  <div class="note"><h3>Unusual turnout in a county <span class="lvl medium">Noteworthy</span> <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, county totals in the top race, compared with the county's final 2024
+      presidential vote from the same feed.</dd>
+    <dt>Means</dt><dd>Noteworthy when a county's votes so far in the top race pass all the votes it cast for President in
+      2024 (a midterm usually draws about three quarters as many), and Look into once they are more than 10% higher. Also
+      Noteworthy when, once most counties are 95% counted,
+      the county's turnout compared with 2024 is far out of line with the other counties (15 points or more from the
+      typical county).</dd>
+    <dt>Doesn't mean</dt><dd>Extra ballots. Growing counties and local races or issues can raise turnout; the comparison
+      with 2024 does not fit every county. It can also point to votes entered twice or under the wrong county.</dd></dl></div>
+
+  <div class="note"><h3>More votes than in the county's 2022 midterm <span class="lvl medium">Noteworthy</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed, county totals in the top race (Governor), compared with the county's official
+      2022 votes for the same office, from the Ohio Secretary of State's certified 2022 results.</dd>
+    <dt>Means</dt><dd>A county's votes so far for Governor are more than 10% higher than all the votes it cast for
+      Governor in 2022, the last midterm. Only in a midterm year, when the two elections are alike.</dd>
+    <dt>Doesn't mean</dt><dd>Extra ballots. Turnout can rise from one midterm to the next (a closer statewide race, a
+      local issue), and fast-growing counties gain voters; if turnout is up across the state, several counties can pass
+      the limit together. It can also point to votes entered twice or under the wrong county.</dd></dl></div>
+
+  <h3>Reporting delays</h3>
+  <p>These watch how often each source updates, from polls closing at 7:30 PM until 3 AM, in the top race on the ballot
+    (every county reports it): the NYT feed, the Secretary of State's results site, and the counties' own results we read.
+    Each note says which source went quiet; comparing the other two shows whether the county or only that source stopped.
+    A delay counts only while we kept reading the source successfully and its results didn't change, so a source we
+    couldn't reach is never reported as a county or a source that stopped.</p>
+
+  <div class="note"><h3>A county stopped reporting before it finished counting <span class="lvl medium">Noteworthy</span> <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>One source's county counts (the note says which), compared with the same source's other
+      counties.</dd>
+    <dt>Means</dt><dd>No new count from the county for 45 minutes or more (Noteworthy; Look into from 75 minutes) while it was still
+      counting, meaning the Secretary of State didn't yet show all its precincts reported (for a county without precinct
+      figures, under 97% of its expected vote, AP's estimate), and the same source kept updating other counties. On the NYT feed and the Secretary of
+      State's site, also a county with no results at all 45 minutes after polls closed (Look into at 75). The note stays after the county
+      resumes, with when its next count came.</dd>
+    <dt>Doesn't mean</dt><dd>Something is wrong. Counties often wait for ballots or memory cards from outlying precincts,
+      or count a large batch before their next upload, and some stop for the night with ballots left to count. If only
+      one source is behind, the delay is in that source (AP's reporter, the county's upload to the Secretary of State, or
+      the county's website), not in the county's count.</dd></dl></div>
+
+  <div class="note"><h3>A source stopped updating <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>One source's county counts (the note says which).</dd>
+    <dt>Means</dt><dd>No new count from any county on that source for 30 minutes or more while counties were still
+      counting (45 minutes right after polls close, before the first results).</dd>
+    <dt>Doesn't mean</dt><dd>Results are being held back. A results site or feed can freeze on old figures, and late at
+      night every county can be between uploads at once. The other two sources show whether the counties themselves
+      stopped.</dd></dl></div>
+
+  <h3>When we can't read a source</h3>
+  <p>Separate from the results: these say when this monitor itself couldn't get a source's results, so a gap in the
+    checks is never mistaken for a quiet night.</p>
+
+  <div class="note"><h3>We couldn't read a source <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>This monitor's own record of reading each source.</dd>
+    <dt>Means</dt><dd>No successful read of the NYT feed for 5 minutes, of the Secretary of State's results site for 10,
+      or of a county's own results for 20 (from 9 PM, when every county should have posted), with the last error we
+      got. While it lasts, that source's counts are missing from the checks. The note stays after reading resumes.</dd>
+    <dt>Doesn't mean</dt><dd>Anything about the results. The problem can be on our end (the internet connection, the
+      computer running the monitor) or the source's site being down, slow or blocking requests.</dd></dl></div>
+
+  <div class="note"><h3>Counties whose own results we aren't reading <span class="lvl">Minor</span></h3><dl>
+    <dt>Detected in</dt><dd>This monitor's list of the county results it reads.</dd>
+    <dt>Means</dt><dd>The counties whose own results aren't part of the checks: no results address known for them, or
+      results posted as a scanned image with no numbers to read.</dd>
+    <dt>Doesn't mean</dt><dd>Those counties go unchecked: their counts are still compared between the NYT feed and the
+      Secretary of State.</dd></dl></div>
+
+  <h3>Checks on the Secretary of State's results site</h3>
+  <p>These look only at the county totals on the Secretary of State's results site (liveresults.ohiosos.gov). It is the
+    only county-level source we have for State Senate and State House districts, since the NYT feed reports those as
+    district totals only.</p>
+
+  <div class="note"><h3>County count went down at the Secretary of State <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The Secretary of State's results site, county totals, between two of our readings.</dd>
+    <dt>Means</dt><dd>A candidate's total in one county on the Secretary of State's site was lower than at our previous reading
+      of that site (we read it every two minutes).</dd>
+    <dt>Doesn't mean</dt><dd>Votes being taken away. Cumulative totals only go down when a number is changed after it was first
+      reported: possibly the county fixing an entry error in an earlier upload, precinct results uploaded twice and then
+      removed, or a brief problem with the site itself (check whether the next reading goes back up).</dd></dl></div>
+
+  <h3>Checks comparing the sources</h3>
+  <p>These compare two sources county by county: the NYT feed with the Secretary of State's results site, or the county's
+    own results with the Secretary of State's results site. For a State Senate or State House district that lies within one county, NYT's district total is that county's count,
+    so it is compared exactly like a county. For a district of several counties, NYT gives only the district total, so it
+    is compared with the Secretary of State's counties added up (below), and each county's own results are compared with
+    the Secretary of State as usual.</p>
+
+  <div class="note"><h3>NYT count never shown by the Secretary of State <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed compared with the Secretary of State's results site (and with the county's own
+      results, where we read them).</dd>
+    <dt>Means</dt><dd>For a county and contest, NYT showed a count that, 75 minutes later, neither the Secretary of State's
+      site nor the county's own results had ever shown. (75 minutes allows for counties that upload only once an hour.)</dd>
+    <dt>Doesn't mean</dt><dd>That the count was wrong. It is the clearest sign of a mistake somewhere between the county and the
+      public — a transcription error by a reporter relaying numbers, a processing error — but a county can also give AP a
+      count that it uploads to the state with different figures or later than scheduled.</dd></dl></div>
+
+  <div class="note"><h3>County's own count never shown by the Secretary of State <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The county's own results (its website or posted report) compared with the Secretary of State's
+      results site.</dd>
+    <dt>Means</dt><dd>A county's own published count has stayed its latest for more than 75 minutes, and the Secretary of
+      State's site has never shown that count.</dd>
+    <dt>Doesn't mean</dt><dd>A discrepancy in the ballots. The county may have updated its own site after its last scheduled upload
+      and the next upload is late, or uploaded different figures by mistake. Our reading of the county's report could also
+      have picked up the wrong number — every report is archived so this can be checked.</dd></dl></div>
+
+  <div class="note"><h3>NYT and the Secretary of State still differ <span class="lvl medium">Noteworthy</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed compared with the Secretary of State's results site.</dd>
+    <dt>Means</dt><dd>NYT has stayed on an older count of a county for more than 75 minutes after the Secretary of State moved on.</dd>
+    <dt>Doesn't mean</dt><dd>That one of them is wrong. One source may have stopped updating for that county, or a correction may
+      have been made at one source but not the other.</dd></dl></div>
+
+  <div class="note"><h3>NYT's district total differs from the Secretary of State's <span class="lvl medium">Noteworthy</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed's total for the district, compared with the Secretary of State's results for the
+      same district added up across its counties. The Secretary of State reports a district race county by county, and
+      each county's figure counts only votes cast in that race. Where a district line splits a county, that is just the
+      part of the county inside the district, so the counties add up to the whole district, the same total NYT
+      reports.</dd>
+    <dt>Means</dt><dd>For a State Senate or State House district spanning several counties, the two district totals are
+      different, and neither has changed for more than 75 minutes.</dd>
+    <dt>Doesn't mean</dt><dd>That one of them is wrong. One source may have stopped updating for one of the counties, or a
+      correction may have been made at one source but not the other. Because NYT gives no county figures here, the note
+      can't say which county; the Secretary of State's and the counties' own results for the district are the place to look.</dd></dl></div>
+
+  <div class="note"><h3>Secretary of State showed NYT's count much later <span class="lvl">Minor</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed compared with the Secretary of State's results site.</dd>
+    <dt>Means</dt><dd>The Secretary of State's site showed the same count NYT had, but more than 75 minutes later.</dd>
+    <dt>Doesn't mean</dt><dd>Anything was wrong: the numbers matched. AP's reporters at a board can relay a count before the
+      county's scheduled upload, or an upload can be delayed.</dd></dl></div>
+
+  <h3>Checks on the data changing after the fact</h3>
+  <p>We keep our own record of every count as we first saw it and never overwrite it. If a source later shows something
+    different for a moment it already reported, we note it. These checks cover the NYT feed only (its live file and the
+    history it publishes); the Secretary of State's results site and the counties' own results publish no history to
+    compare against.</p>
+
+  <div class="note"><h3>NYT's history differs from what we recorded <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed: the history it publishes compared with what we recorded from its live file.</dd>
+    <dt>Means</dt><dd>The history NYT publishes now shows different totals for a moment than the totals we recorded live at that moment.</dd>
+    <dt>Doesn't mean</dt><dd>That anyone altered results. Corrections are sometimes applied to the stored history rather than as
+      a new update, and updates can be re-timestamped. Our record keeps the version first published.</dd></dl></div>
+
+  <div class="note"><h3>NYT changed a count in its published history <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed: two versions of the history it publishes.</dd>
+    <dt>Means</dt><dd>NYT's published history now shows different totals for a moment than an earlier version of that same history did.</dd>
+    <dt>Doesn't mean</dt><dd>Wrongdoing; same explanations as above. Both versions are archived.</dd></dl></div>
+
+  <div class="note"><h3>An update disappeared from NYT's history <span class="lvl high">Look into</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed: two versions of the history it publishes.</dd>
+    <dt>Means</dt><dd>An update NYT had published is no longer in its history.</dd>
+    <dt>Doesn't mean</dt><dd>That votes disappeared. An update later found to be wrong may have been removed, or merged with another.</dd></dl></div>
+
+  <div class="note"><h3>A count changed without a new timestamp <span class="lvl medium">Noteworthy</span></h3><dl>
+    <dt>Detected in</dt><dd>The NYT feed's live file, compared with what we recorded from it earlier.</dd>
+    <dt>Means</dt><dd>The NYT feed changed a count but kept the update's original time.</dd>
+    <dt>Doesn't mean</dt><dd>Anything improper. A correction may keep its original time, or two updates may fall in the same second.</dd></dl></div>
+
+  <h2 id="limits">7. Limits and known gaps</h2>
+  <ul>
+    <li><strong>Unofficial, election-night numbers.</strong> Provisional ballots and late overseas and military ballots are
+      added in the following weeks; final results can differ, especially in close contests.</li>
+    <li><strong>Coverage of the cross-checks.</strong> County-by-county checks of NYT against the Secretary of State cover
+      the statewide contests, State Issue 3, the 15 congressional districts and the State Senate and State House districts
+      that lie within one county. For a State Senate or State House district of several counties, NYT reports only the
+      district total, so that total is compared with the sum of the Secretary of State's counties; it can show that the two
+      disagree, but not in which county. Some counties' own results can't be read automatically (a few post scanned images
+      or block automated access); for those, the check compares NYT with the Secretary of State only.</li>
+    <li><strong>Timing.</strong> Each source updates on its own schedule, so for up to an hour or so they can legitimately
+      show different numbers. The notes are designed to wait out that lag before flagging anything.</li>
+    <li><strong>Write-in candidates</strong> are left out of the cross-checks; they are often reported differently by each source.</li>
+    <li><strong>Our own errors.</strong> This is new software reading other organizations' data, which can change format
+      without notice. If something here looks wrong, the sources linked above are authoritative.</li>
+  </ul>
+
+  <footer>OhioVotesCount.com · Election-night results page, beta. Data: the New York Times results feed (vote counts from
+    the Associated Press), the Ohio Secretary of State's election-night results site and statewide voter file, and Ohio's
+    county boards of elections' own results.</footer>
+</main>
+</body>
+</html>

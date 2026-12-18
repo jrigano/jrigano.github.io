@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+DOB_PLACEHOLDER,medium,DP:1800-01-01,OH0025074133,Medina,39720,LOVE,DONALD,W,,1800-01-01,,1980-10-15,CONFIRMATION,,10003 MT EATON RD,,WADSWORTH,44281,,,PRECINCT WADSWORTH TP A,,,,"{""dob"": ""1800-01-01""}"

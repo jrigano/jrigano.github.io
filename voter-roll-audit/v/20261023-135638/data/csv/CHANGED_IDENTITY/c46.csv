@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0027618894,Logan,9744403,SPAIN,DAVID,ALAN,,1954-07-03,,2024-09-16,ACTIVE,,9670 STATE ROUTE 559,,NORTH LEWISBURG,43060,,,PRECINCT ZANE,2024-11-05,,,"{""dob_to"": ""1954-07-03"", ""dob_from"": ""1954-07-06"", ""previous_snapshot"": 3}"

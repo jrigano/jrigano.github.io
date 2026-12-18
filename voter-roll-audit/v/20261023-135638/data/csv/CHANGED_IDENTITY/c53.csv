@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0012538842,Meigs,12342,CROW,CAROL,ANN,,1950-12-23,,1980-07-06,ACTIVE,D,230 LINCOLN HILL RD,,POMEROY,45769,,,PRECINCT POMEROY 3RD,2026-05-05,,,"{""dob_to"": ""1950-12-23"", ""dob_from"": ""1950-12-24"", ""previous_snapshot"": 3}"

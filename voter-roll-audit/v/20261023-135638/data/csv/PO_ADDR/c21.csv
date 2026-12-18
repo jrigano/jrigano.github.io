@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+PO_ADDR,high,PO_ADDR:366f8e95766c8743b70d7097fd7c4003,OH0028529168,Delaware,370474,EASLEY,JOHN,MAURICE,,1987-11-12,,2023-12-21,ACTIVE,,617 MCCORKLE BLVD,,WESTERVILLE,43082,,,PRECINCT WESTERVILLE CITY F,2024-11-05,,,"{""reason"": ""no_unit"", ""location_name"": """", ""location_source"": ""post_offices""}"

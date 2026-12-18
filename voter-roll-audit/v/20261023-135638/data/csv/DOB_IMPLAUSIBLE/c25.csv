@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+DOB_IMPLAUSIBLE,high,,OH0021369703,Franklin,110007886,YUSUF,UBAH,H,,1911-01-01,,2011-05-09,ACTIVE,D,3438 TRAVERS CT,,COLUMBUS,43224,,,COLS 56-C,2024-03-19,,,"{""age"": 115, ""dob"": ""1911-01-01"", ""reason"": ""over_max_age""}"

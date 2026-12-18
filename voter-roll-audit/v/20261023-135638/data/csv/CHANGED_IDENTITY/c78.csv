@@ -1,0 +1,3 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0015792091,Trumbull,71755,HORVATH,BESSIE,M,,1936-08-26,,2024-10-16,ACTIVE,R,1501 TIBBETTS WICK RD,APT 109,GIRARD,44420,,,LIBERTY TWP A,2024-11-05,,,"{""dob_to"": ""1936-08-26"", ""dob_from"": ""1936-08-25"", ""previous_snapshot"": 3}"
+CHANGED_IDENTITY,medium,,OH0015738112,Trumbull,223918,MCCUE,BRIAN,M,,1964-06-04,,1990-09-27,ACTIVE,,389 KENILWORTH AVE SE,,WARREN,44483,,,WARREN CITY 4A,2025-11-04,,,"{""dob_to"": ""1964-06-04"", ""dob_from"": ""1964-06-24"", ""previous_snapshot"": 3}"

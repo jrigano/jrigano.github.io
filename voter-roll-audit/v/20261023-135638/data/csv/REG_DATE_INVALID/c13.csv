@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+REG_DATE_INVALID,medium,,OH0018033366,Clermont,748900,JAMES,FREDDIE,L,,1941-02-14,,1900-01-01,ACTIVE,R,603 BRANCH HILL LOVELAND RD,,LOVELAND,45140,P O BOX 581,LOVELAND,MIAMI TOWNSHIP L1L,2026-05-05,,,"{""dob"": ""1941-02-14"", ""reason"": ""placeholder_or_before_1900"", ""reg_date"": ""1900-01-01""}"

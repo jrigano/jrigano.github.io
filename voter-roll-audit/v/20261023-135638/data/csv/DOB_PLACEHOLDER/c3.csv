@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+DOB_PLACEHOLDER,medium,DP:1800-01-01,OH0025543683,Ashland,9650214,SCHWARTZ,AARON,D,,1800-01-01,,2020-06-02,CONFIRMATION,,1117 CR 2075,,ASHLAND,44805,,,PRECINCT MIFFLIN,,,,"{""dob"": ""1800-01-01""}"

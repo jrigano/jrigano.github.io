@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0028281514,Auglaize,67877,REYNOLDS,RITA,D,,1962-09-10,,2016-02-16,CONFIRMATION,,211 WALNUT ST,APT 3,ST MARYS,45885,,,PRECINCT ST. MARYS 1B,2024-11-05,,,"{""dob_to"": ""1962-09-10"", ""dob_from"": ""1926-09-10"", ""previous_snapshot"": 3}"

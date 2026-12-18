@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0012553138,Coshocton,9906890,MILLER,TIMOTHY,A,,1973-11-27,,2004-07-31,ACTIVE,,28946 SR 206,,WALHONDING,43843,,,CLARK / MONROE / TIVERTON,2025-11-04,,,"{""dob_to"": ""1973-11-27"", ""dob_from"": ""1973-11-26"", ""previous_snapshot"": 3}"
