@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+REG_DATE_INVALID,medium,,OH0012601043,Van Wert,7,ARMY,MONICA,M,,1958-05-21,,1900-01-01,ACTIVE,D,12395 DUSTMAN RD,,VAN WERT,45891,,,PRECINCT PLEASANT EAST,2026-11-03,,,"{""dob"": ""1958-05-21"", ""reason"": ""placeholder_or_before_1900"", ""reg_date"": ""1900-01-01""}"

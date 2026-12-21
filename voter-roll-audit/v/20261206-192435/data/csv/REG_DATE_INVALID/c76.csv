@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+REG_DATE_INVALID,medium,,OH0014137544,Stark,49485,EMERICK,LARRY,I,,1963-06-02,,1970-03-19,ACTIVE,R,2212 ENDROW AVE NE,,CANTON,44705,,,CANTON CITY 6-C,2026-11-03,,,"{""dob"": ""1963-06-02"", ""reason"": ""underage_at_registration"", ""reg_date"": ""1970-03-19""}"

@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+PO_ADDR,high,PO_ADDR:2961727f65d54e0c1bf9966b05777789,OH0025060962,Marion,182910,SMITH,COLIN,ROY,,1999-03-09,,2019-04-08,ACTIVE,,160 S MAIN ST,,NEW BLOOMINGTON,43341,,,PRECINCT MONTGOMERY TWP,,,,"{""reason"": ""no_unit"", ""location_name"": """", ""location_source"": ""post_offices""}"

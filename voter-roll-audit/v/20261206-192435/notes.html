@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notes on the December 5, 2026 statewide voter file (SWVF) report</title>
+<style>body{font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 18px;color:#222}
+h1{font-size:26px}h2{margin-top:28px;border-bottom:1px solid #ccc;padding-bottom:4px}li{margin:6px 0}</style></head>
+<body>
+<p><a href="./index.html">← Back to the report</a></p>
+<h1>Notes on the December 5, 2026 statewide voter file (SWVF) report</h1>
+
+<h2>Question</h2>
+<p>What do the checks on the statewide voter file (SWVF) dated December 5, 2026 show, and which of the figures are incomplete or not verified?</p>
+
+<h2>Approach</h2>
+<ul>
+<li>The December 5, 2026 statewide voter file (SWVF) has 8,035,791 records in four files. The number of lines in the files equals the number of rows loaded. Snapshots are named by their date.</li>
+<li>Each of the 14 registered checks is a rule run against every record. A count is a number of voters flagged; a voter can carry more than one flag.</li>
+<li>Flags are anomalies for review by county boards of elections. They are not findings about any voter and not eligibility determinations.</li>
+<li>The app started loading the file before the separate validation step had run (the app has no pre-load validation gate). Validation then passed, so no data was affected.</li>
+</ul>
+
+<h2>Results and conclusions</h2>
+<ul>
+<li><b>Totals.</b> 394,085 of 8,035,791 registered voters (6,916,413 active) carry at least one flag, up from 299,263 on November 7, 2026. By severity, distinct voters: high 27,811, medium 356,906, low 10,551. These totals leave out the College Residence Registrations check.</li>
+<li><b>College Residence Registrations: check not verified (dorm list not loaded).</b> The residence-hall list was never loaded, so the check could not match anything. No result is shown for it, and it is not zero. The check does not appear in the check lists, counts or downloads of this report.</li>
+<li><b>Six counties are not current through December 5.</b> Franklin, Hamilton, Butler, Lucas, Wood and Crawford (marked †) show no registrations dated after October 5, 2026 in this file. The data do not show why. Their new-ID and registration-activity figures are incomplete, the statewide new and removed totals (27,961 and 5,729) are incomplete, and the statewide file is not current through December 5 in these counties. Flag counts in these counties may also be understated.</li>
+<li><b>Other counties.</b> 35 of 88 counties have a latest registration date before November 25, 2026. The October 17, October 24 and November 7, 2026 snapshots stopped at October 5, 2026 in 72, 73 and 73 counties; the snapshots of October 24 and November 7 had only 228 and 172 new IDs, so the December 5 snapshot adds about two months of registrations at once. The registration churn chart is incomplete for the October 17, October 24, November 7 and December 5, 2026 snapshots.</li>
+<li><b>Duplicates on Last Name, First Name, MI and DOB: 3,041 on November 7, 2026 to 28,920.</b> The increase comes from pairs that include a new ID: 12,980 of the 28,920 flagged voters are new IDs. There are 12,855 one-new cross-county pairs (the continuing record in one county, the new record in another); the continuing record is active in 9,225 and in confirmation status in 3,630. The registration-date gaps above affect these pairs, because the continuing record often sits in one of the six counties.</li>
+<li><b>Late-vote pairs.</b> In 1,152 of the 12,855 pairs, the continuing record’s last vote is dated after the new record’s registration date. This total is a minimum and is made of 22 tight pairs (at least; old record active with a November 3, 2026 last vote and the new registration dated October 7 to November 2, 2026), 1,125 same-date pairs (at least; the new record carries the original registration date) and 5 other pairs. All of these are duplicate registrations to review.</li>
+<li><b>November 3, 2026 voting history is missing or thin</b> in Montgomery, Lucas, Butler, Greene, Highland, Williams, Summit, Fayette and Guernsey (no votes recorded), Crawford (1 vote), and Franklin and Hamilton (23.1% and 22.7% of voters with a November 3 last vote, against a county median of 57.3%). The No Votes in 10 Years count (281,847) and the late-vote counts above are therefore minimums.</li>
+<li><b>No Votes in 10 Years: 212,416 on November 7, 2026 to 281,847.</b> The ten-year window moves with each snapshot date. It moved from November 7, 2016 to December 5, 2016, and the November 8, 2016 election cohort (71,199 voters) crossed into it.</li>
+</ul>
+
+<h2>Next steps and decisions needed</h2>
+<ul>
+<li>The college residence list has not been loaded and the College Residence Registrations check has not been run; this report does not include a result for it.</li>
+<li>The six counties need current registration data before their new-ID and registration-activity figures can be treated as complete.</li>
+<li>November 3, 2026 voting history needs to be complete before the No Votes in 10 Years and late-vote counts are treated as more than minimums.</li>
+</ul>
+</body></html>

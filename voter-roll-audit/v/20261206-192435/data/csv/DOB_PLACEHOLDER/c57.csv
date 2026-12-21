@@ -1,0 +1,3 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+DOB_PLACEHOLDER,medium,DP:1800-01-01,OH0011278765,Montgomery,1775758,LENTZ,CAROLE,,,1800-01-01,,1968-03-26,ACTIVE,R,1037 HYDE PARK DR,,KETTERING,45429,,,CENTERVILLE-K,2024-11-05,,,"{""dob"": ""1800-01-01""}"
+DOB_PLACEHOLDER,medium,DP:1800-01-01,OH0011329502,Montgomery,554324,PRUITT,JOE,,,1800-01-01,,1958-09-24,CONFIRMATION,,4182 BANTZ DR,,KETTERING,45440,,,KETTERING 2-G,2009-11-03,,,"{""dob"": ""1800-01-01""}"

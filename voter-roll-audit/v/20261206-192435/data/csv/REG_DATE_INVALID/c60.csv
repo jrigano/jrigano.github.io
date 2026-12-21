@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+REG_DATE_INVALID,medium,,OH0024167418,Muskingum,9747247,MILLER,DALE,A,JR,1999-08-15,,2015-07-23,CONFIRMATION,,721 INDIANA ST,,ZANESVILLE,43701,,,PRECINCT ZANESVILLE 3-B,,,,"{""dob"": ""1999-08-15"", ""reason"": ""underage_at_registration"", ""reg_date"": ""2015-07-23""}"

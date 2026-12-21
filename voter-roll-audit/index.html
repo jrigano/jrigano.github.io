@@ -4,6 +4,6 @@
 fetch("latest.json?t=" + Date.now(), {cache: "no-store"})
   .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
   .then(function (j) { location.replace("v/" + j.build + "/index.html" + location.hash); })
-  .catch(function () { location.replace("v/20261023-135638/index.html" + location.hash); });
+  .catch(function () { location.replace("v/20261206-192435/index.html" + location.hash); });
 </script></head>
-<body><noscript><p><a href="v/20261023-135638/index.html">Open the Ohio voter roll quality dashboard</a></p></noscript></body></html>
+<body><noscript><p><a href="v/20261206-192435/index.html">Open the Ohio voter roll quality dashboard</a></p></noscript></body></html>

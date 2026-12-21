@@ -1,0 +1,3 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0011737359,Knox,21018,BEACH,DEBORAH,K,,1951-07-10,,1989-08-14,ACTIVE,R,11283 ARMENTROUT RD,,FREDERICKTOWN,43019,,,PRECINCT BERLIN,2026-11-03,,,"{""dob_to"": ""1951-07-10"", ""dob_from"": ""1951-07-11"", ""previous_snapshot"": 14}"
+CHANGED_IDENTITY,medium,,OH0011763124,Knox,51173,STATEN,NICOLE,L,,1971-08-06,,2003-08-14,ACTIVE,,5417 GRANVILLE RD,,MOUNT VERNON,43050,,,PRECINCT MILLER,2026-11-03,,,"{""dob_to"": ""1971-08-06"", ""dob_from"": ""1970-08-06"", ""previous_snapshot"": 14}"

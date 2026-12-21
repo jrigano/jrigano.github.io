@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+CHANGED_IDENTITY,medium,,OH0010304839,Ashtabula,7000219,BURGARD,GEORGE,S,,1943-07-12,,1970-09-21,ACTIVE,D,1916 PLYMOUTH RIDGE RD,,ASHTABULA,44004,,,PRECINCT PLYMOUTH TWP. 1,2026-11-03,,,"{""dob_to"": ""1943-07-12"", ""dob_from"": ""1943-07-13"", ""previous_snapshot"": 14}"

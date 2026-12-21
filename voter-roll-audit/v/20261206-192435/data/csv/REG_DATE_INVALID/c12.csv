@@ -1,0 +1,2 @@
+check_code,severity,group_key,sos_voterid,county,county_id,last_name,first_name,middle_name,suffix,dob,dob_raw,reg_date,status,party,res_addr1,res_addr2,res_city,res_zip,mail_addr1,mail_city,precinct_name,last_vote,likelihood_same_person,prob_same_person,detail
+REG_DATE_INVALID,medium,,OH0010119657,Clark,7201347,WHITE,RUSSELL,A,,1956-10-15,,1972-09-21,ACTIVE,D,259 W MOUND ST,,SOUTH CHARLESTON,45368,,,PRECINCT CHAS 1,2026-11-03,,,"{""dob"": ""1956-10-15"", ""reason"": ""underage_at_registration"", ""reg_date"": ""1972-09-21""}"
