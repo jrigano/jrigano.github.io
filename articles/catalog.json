@@ -1,0 +1,95 @@
+{
+  "frontPageCardLimit": 6,
+  "items": [
+    {
+      "id": "butler-county-cvr-2026",
+      "featured": true,
+      "kind": "article",
+      "label": "Election Results · Cast Vote Records",
+      "title": "What we can learn about Butler County Elections from a CVR report",
+      "summary": "Ohio4Truth obtained Butler County's cast vote record for the Nov. 3, 2026 general election and passed it to the OhioVotesCount.com team for analysis. The county's mail-in ballots were not scanned in a random mix. Even after allowing for ballots of the same precinct being scanned together, the earliest batches on both central mail-in scanners lean toward the Democrats, Amy Acton for governor and Sherrod Brown for U.S. Senate. Every governor and U.S. Senate candidate total in the record matches the county's certified results exactly.",
+      "date": "2026-12-20",
+      "dateDisplay": "December 20, 2026",
+      "byline": "By Ed Botkins · December 20, 2026",
+      "url": "articles/article-butler-county-cvr-2026.html",
+      "bodyUrl": "articles/article-butler-county-cvr-2026.html"
+    },
+    {
+      "id": "duplicate-registrations",
+      "featured": false,
+      "kind": "article",
+      "label": "Voter Roll Quality",
+      "title": "3,093 voters flagged for duplicate registrations in the October 17, 2026 statewide voter file (SWVF)",
+      "summary": "The published voter-roll audit finds 3,093 voters whose registration records share the same first name, last name and date of birth, with matching middle initials or no middle name on at least one record. These records form 1,544 groups, and 1,250 of those groups span two counties. Each flagged record is an anomaly for review, and each needs to be resolved.",
+      "date": "2026-12-07",
+      "dateDisplay": "December 7, 2026",
+      "byline": "By Ed Botkins · December 7, 2026",
+      "url": "articles/article-duplicate-registrations.html",
+      "bodyUrl": "articles/article-duplicate-registrations.html",
+      "titleLinked": true,
+      "links": [
+        { "href": "articles/article-duplicate-registrations.html", "text": "Read the full article" },
+        { "href": "voter-roll-audit/v/20261023-135638/index.html#/checks/DUP_NAME_DOB", "text": "Data" },
+        { "href": "voter-roll-audit/v/20261023-135638/data/csv/DUP_NAME_DOB/all.csv", "text": "CSV" }
+      ],
+      "sublinks": [
+        { "href": "voter-roll-audit/v/20261023-135638/index.html#/checks/DUP_NAME_DOB", "text": "Check page: Duplicates on Last Name/First Name/MI and DOB" },
+        { "href": "voter-roll-audit/v/20261023-135638/index.html#/counties", "text": "Counties: flag counts for all 88 counties" }
+      ]
+    },
+    {
+      "id": "deceased-match",
+      "featured": false,
+      "kind": "card",
+      "label": "Voter Roll Quality",
+      "title": "1,624 voter registrations match Ohio Department of Health death records in the October 17, 2026 statewide voter file (SWVF)",
+      "summary": "The published audit lists 1,624 registrations whose first name, last name and date of birth match an Ohio Department of Health death record dated on or before the file date. 1,363 of them are still marked ACTIVE and 261 are in CONFIRMATION status. A name-and-birth-date match does not by itself confirm the same person, but every match needs review and, where confirmed, cancellation.",
+      "date": "2026-12-07",
+      "dateDisplay": "December 7, 2026",
+      "byline": "By Ed Botkins · December 7, 2026",
+      "url": "voter-roll-audit/v/20261023-135638/index.html#/checks/DECEASED_MATCH",
+      "titleLinked": false,
+      "links": [
+        { "href": "voter-roll-audit/v/20261023-135638/index.html#/checks/DECEASED_MATCH", "text": "Data" },
+        { "href": "voter-roll-audit/v/20261023-135638/data/csv/DECEASED_MATCH/all.csv", "text": "CSV" }
+      ],
+      "sublinks": [
+        { "href": "voter-roll-audit/v/20261023-135638/index.html#/checks/DECEASED_MATCH", "text": "Check page: Voter Registrations Matching ODH Death Records" }
+      ]
+    },
+    {
+      "id": "campaign-finance-2026",
+      "featured": false,
+      "kind": "card",
+      "label": "Campaign Finance 2026",
+      "title": "Campaign finance filings for Ohio's 2026 US Senate and US House races",
+      "summary": "The published Campaign Finance 2026 page shows the FEC filings for 45 candidates in 16 races: the US Senate race and all 15 Ohio US House districts. The page offers downloads of each candidate's itemized gifts and the top 30 outside groups helping each candidate, as reported in the filings.",
+      "date": "2026-12-07",
+      "dateDisplay": "December 7, 2026",
+      "byline": "By Ed Botkins · December 7, 2026",
+      "url": "campaign-finance-2026/",
+      "titleLinked": false,
+      "links": [
+        { "href": "campaign-finance-2026/", "text": "Data" }
+      ],
+      "sublinks": [
+        { "href": "campaign-finance-2026/v/20261202-114532-990/index.html", "text": "Campaign Finance 2026 page (published build, December 2, 2026)" },
+        { "href": "campaign-finance-2026/v/20261202-114532-990/data/csv/top30_brown.csv", "text": "Top 30 outside groups helping Sherrod Brown (CSV)" },
+        { "href": "campaign-finance-2026/v/20261202-114532-990/data/csv/top30_husted.csv", "text": "Top 30 outside groups helping Jon Husted (CSV)" }
+      ]
+    },
+    {
+      "id": "swvf-2026-12-05-coming-soon",
+      "featured": false,
+      "kind": "card",
+      "label": "Coming soon",
+      "title": "Voter-roll audit results for the December 5, 2026 statewide voter file (SWVF)",
+      "summary": "Results for the December 5, 2026 statewide voter file (SWVF) will be posted here once they are published on Ohio Votes Count.",
+      "date": "",
+      "dateDisplay": "",
+      "byline": "",
+      "url": "",
+      "titleLinked": false
+    }
+  ]
+}

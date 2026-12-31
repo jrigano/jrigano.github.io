@@ -49,6 +49,31 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
 .site-footer a{margin:0 8px;text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
 .site-footer .contact{margin-top:6px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.article-search{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);margin:0 0 18px;padding:16px 18px}
+.article-search h2{font-size:16px;margin:0 0 8px;font-weight:650}
+.article-search-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.article-search label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.article-search input[type="search"]{flex:1 1 220px;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--grid);border-radius:8px;background:#fff;color:var(--text);font:inherit}
+.article-search button,.article-search .browse-all{min-height:44px;padding:8px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.article-search button[type="submit"]{border:1px solid var(--accent-ink);background:var(--accent);color:#fff}
+.article-search button[type="submit"]:hover{background:var(--accent-ink)}
+.article-search .clear-search{border:1px solid var(--grid);background:var(--surface-2);color:var(--text)}
+.article-search .browse-all{display:inline-flex;align-items:center;border:1px solid var(--grid);background:var(--surface-2);color:var(--accent-ink);text-decoration:none}
+.article-search .browse-all:hover{background:var(--accent-wash)}
+.article-search .hint{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.search-results{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);margin:0 0 18px;padding:16px 18px}
+.search-results:focus{outline:2px solid var(--accent);outline-offset:2px}
+.search-results h2{font-size:16px;margin:0 0 8px}
+#search-status{margin:0 0 10px;color:var(--text-2)}
+#search-result-list{list-style:none;margin:0;padding:0}
+.search-hit{padding:12px 0;border-top:1px solid var(--grid)}
+.search-hit:first-child{border-top:none;padding-top:0}
+.search-hit h3{font-size:17px;line-height:1.3;margin:0 0 4px;font-weight:650}
+.search-hit h3 a{color:var(--text);text-decoration:none}
+.search-hit h3 a:hover{color:var(--accent-ink);text-decoration:underline}
+.search-hit-date{font-size:13px;color:var(--muted)}
+.search-hit-summary{margin:6px 0 0;color:var(--text-2)}
 @media (max-width:800px){
   .cols{grid-template-columns:1fr}
   .lead{padding:22px 18px 18px}
@@ -56,6 +81,9 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
   .masthead .name{font-size:22px}
   .masthead .nav{margin-left:0;width:100%}
   .masthead .date{margin-left:0}
+  .article-search-row{flex-direction:column}
+  .article-search input[type="search"]{flex:0 0 auto;width:100%}
+  .article-search button,.article-search .browse-all{width:100%;justify-content:center}
 }
 </style>
 </head>
@@ -78,6 +106,24 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
   <div class="byline">By Ed Botkins &middot; December 20, 2026</div>
   <p class="summary">Ohio4Truth obtained Butler County's cast vote record for the Nov. 3, 2026 general election and passed it to the OhioVotesCount.com team for analysis. The county's mail-in ballots were not scanned in a random mix. Even after allowing for ballots of the same precinct being scanned together, the earliest batches on both central mail-in scanners lean toward the Democrats, Amy Acton for governor and Sherrod Brown for U.S. Senate. Every governor and U.S. Senate candidate total in the record matches the county's certified results exactly.</p>
   <p class="more"><a href="articles/article-butler-county-cvr-2026.html">Read the full article</a></p>
+</section>
+
+<section class="article-search" aria-labelledby="article-search-heading">
+  <h2 id="article-search-heading">Search articles</h2>
+  <form id="article-search-form" class="article-search-row" role="search">
+    <label for="article-search">Search articles by title, summary, or article text</label>
+    <input id="article-search" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search titles, summaries, and article text">
+    <button type="submit">Search</button>
+    <button type="button" class="clear-search" id="clear-article-search">Clear</button>
+    <a class="browse-all" id="browse-all-articles" href="index.html?browse=all">Browse all articles</a>
+  </form>
+  <p class="hint">Search covers every published article and story card, including pieces that have rolled off the front page. Press Escape to clear.</p>
+</section>
+
+<section class="search-results" id="search-results" hidden tabindex="-1" aria-labelledby="search-results-heading">
+  <h2 id="search-results-heading">Search results</h2>
+  <p id="search-status" role="status" aria-live="polite"></p>
+  <ol id="search-result-list"></ol>
 </section>
 
 <div class="cols">
@@ -143,5 +189,6 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
   <a href="wp-content/uploads/2024/09/Election-Fraud-in-Ohio-Final.pdf">Election Fraud in Ohio (PDF)</a>
   <div class="contact">Ohio Votes Count &middot; Contact: <a href="mailto:ohiovotescount@protonmail.com">ohiovotescount&#64;protonmail.com</a></div>
 </footer>
+<script src="articles/front-page.js"></script>
 </body>
 </html>
